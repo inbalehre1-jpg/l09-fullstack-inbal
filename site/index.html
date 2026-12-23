@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>כרטיס סוכן — ענבל | ניהול טכנולוגיה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f2a5c;
+      --primary-light: #1e4287;
+      --accent: #0ea5a4;
+      --accent-soft: #e6f7f7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 12px 32px rgba(15, 42, 92, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 42, 92, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 164, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 0%, rgba(15, 42, 92, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* ---------- Agent Card ---------- */
+    .agent-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-banner {
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 55%, var(--accent) 100%);
+    }
+
+    .card-body {
+      padding: 2rem 2rem 2.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(15, 42, 92, 0.22);
+    }
+
+    .avatar svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .title-group .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .title-group h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .nickname {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--text-soft);
+      margin-inline-start: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #166534;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+
+    /* ---------- Meta Info ---------- */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .meta-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ---------- Capabilities ---------- */
+    .capabilities {
+      margin-top: 1.75rem;
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.05rem;
+      font-size: 0.98rem;
+      color: var(--text);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bullet-list li:hover {
+      transform: translateY(-1px);
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bullet-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .bullet-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ---------- Restaurant Menu Section ---------- */
+    .menu-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .menu-header h2 svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+    }
+
+    .menu-intro {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .api-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .api-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .dish-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dish-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .dish-info {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .dish-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dish-name-en {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .dish-name-he {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .check-nuts-btn {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.15rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 42, 92, 0.16);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .check-nuts-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 42, 92, 0.22);
+    }
+
+    .check-nuts-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .check-nuts-btn:focus-visible {
+      outline: 3px solid rgba(14, 165, 164, 0.45);
+      outline-offset: 2px;
+    }
+
+    .check-nuts-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .dish-result {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .dish-result[hidden] {
+      display: none;
+    }
+
+    .dish-result.is-loading {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+
+    .dish-result.is-safe {
+      background: var(--success-soft);
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .dish-result.is-warning {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .dish-result.is-neutral {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .dish-result.is-error {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid #bfdbfe;
+      border-top-color: #1e40af;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      padding-top: 0.25rem;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 1.25rem 0.9rem 3rem;
+      }
+
+      .card-body,
+      .menu-section {
+        padding: 1.4rem 1.2rem 1.6rem;
+      }
+
+      .title-group h1 {
+        font-size: 1.45rem;
+      }
+
+      .avatar {
+        width: 60px;
+        height: 60px;
+      }
+
+      .dish-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .check-nuts-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- כרטיס סוכן -->
+    <section class="agent-card" aria-label="כרטיס סוכן">
+      <div class="card-banner" aria-hidden="true"></div>
+      <div class="card-body">
+        <header class="card-header">
+          <div class="identity">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="8" width="16" height="12" rx="3" />
+                <path d="M12 4v4" />
+                <circle cx="12" cy="3" r="1" fill="currentColor" />
+                <circle cx="9" cy="13.5" r="1.2" fill="currentColor" />
+                <circle cx="15" cy="13.5" r="1.2" fill="currentColor" />
+                <path d="M9.5 17h5" />
+              </svg>
+            </div>
+            <div class="title-group">
+              <p class="eyebrow">כרטיס סוכן אישי</p>
+              <h1>
+                אינבוט
+                <span class="nickname">(InBot)</span>
+              </h1>
+              <p class="subtitle">הסוכן הדיגיטלי של ענבל · אוניברסיטת בר-אילן</p>
+            </div>
+          </div>
+
+          <span class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            פעיל
+          </span>
+        </header>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-label">סטודנטית</div>
+            <div class="meta-value">ענבל</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">מסלול לימודים</div>
+            <div class="meta-value">ניהול טכנולוגיה · בר-אילן</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">תחום עיסוק</div>
+            <div class="meta-value">ניהול פרויקטים, דאטה ואוטומציה</div>
+          </div>
+        </div>
+
+        <div class="capabilities">
+          <h2 class="section-heading">מה הסוכן עושה?</h2>
+          <ul class="bullet-list">
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <span>מסכם מאמרים אקדמיים, הרצאות ומסמכים טכניים במהירות ובבהירות.</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <span>מארגן משימות, לוחות זמנים ומעקב התקדמות לפרויקטים צוותיים.</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <span>מנתח נתונים ובונה אוטומציות פשוטות לחיסכון בזמן וייעול תהליכים.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- תפריט מסעדה עם בדיקת אגוזים מול ה-API -->
+    <section id="menu-section" class="menu-section" aria-labelledby="menu-title">
+      <div class="menu-header">
+        <h2 id="menu-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+            <path d="M7 2v20" />
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+          </svg>
+          תפריט המסעדה
+        </h2>
+        <span id="menu-status" class="api-badge">
+          <span class="api-badge-dot" aria-hidden="true"></span>
+          מחובר ל-API
+        </span>
+      </div>
+
+      <p class="menu-intro">
+        בחרו מנה ולחצו על הכפתור כדי לבדוק בזמן אמת מול השרת האם היא מכילה אגוזים.
+      </p>
+
+      <div id="menu-list" class="menu-list">
+        <article class="dish-card" data-dish-id="1">
+          <div class="dish-row">
+            <div class="dish-info">
+              <span class="dish-number" aria-hidden="true">1</span>
+              <div>
+                <div class="dish-name-en">Pasta Pesto</div>
+                <div class="dish-name-he">פסטה פסטו</div>
+              </div>
+            </div>
+            <button type="button" class="check-nuts-btn" data-dish-id="1">יש בזה אגוזים?</button>
+          </div>
+          <div class="dish-result" id="dish-result-1" role="status" aria-live="polite" hidden></div>
+        </article>
+
+        <article class="dish-card" data-dish-id="2">
+          <div class="dish-row">
+            <div class="dish-info">
+              <span class="dish-number" aria-hidden="true">2</span>
+              <div>
+                <div class="dish-name-en">Margherita Pizza</div>
+                <div class="dish-name-he">פיצה מרגריטה</div>
+              </div>
+            </div>
+            <button type="button" class="check-nuts-btn" data-dish-id="2">יש בזה אגוזים?</button>
+          </div>
+          <div class="dish-result" id="dish-result-2" role="status" aria-live="polite" hidden></div>
+        </article>
+
+        <article class="dish-card" data-dish-id="3">
+          <div class="dish-row">
+            <div class="dish-info">
+              <span class="dish-number" aria-hidden="true">3</span>
+              <div>
+                <div class="dish-name-en">Caesar Salad</div>
+                <div class="dish-name-he">סלט קיסר</div>
+              </div>
+            </div>
+            <button type="button" class="check-nuts-btn" data-dish-id="3">יש בזה אגוזים?</button>
+          </div>
+          <div class="dish-result" id="dish-result-3" role="status" aria-live="polite" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      נבנה עבור קורס AI · ניהול טכנולוגיה, אוניברסיטת בר-אילן
+    </footer>
+  </main>
+
+  <script>
+    const WORKER_URL = "https://inbal-l09-chef.inbalehre1.workers.dev/";
+
+    function setResultState(el, stateClass, message, showSpinner = false) {
+      el.className = `dish-result ${stateClass}`;
+      el.textContent = "";
+
+      if (showSpinner) {
+        const spinner = document.createElement("span");
+        spinner.className = "spinner";
+        spinner.setAttribute("aria-hidden", "true");
+        el.appendChild(spinner);
+      }
+
+      const text = document.createElement("span");
+      text.textContent = message;
+      el.appendChild(text);
+      el.hidden = false;
+    }
+
+    async function checkDishForNuts(button) {
+      const dishId = button.dataset.dishId;
+      const resultEl = document.getElementById(`dish-result-${dishId}`);
+      if (!dishId || !resultEl) return;
+
+      button.disabled = true;
+      setResultState(resultEl, "is-loading", "טוען תשובה מהשרת...", true);
+
+      try {
+        const url = `${WORKER_URL}?dish=${encodeURIComponent(dishId)}`;
+        const response = await fetch(url, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!data || typeof data.message_he !== "string" || !data.message_he.trim()) {
+          throw new Error("Invalid response payload");
+        }
+
+        let stateClass = "is-neutral";
+        if (data.containsNuts === true) {
+          stateClass = "is-warning";
+        } else if (data.containsNuts === false) {
+          stateClass = "is-safe";
+        }
+
+        setResultState(resultEl, stateClass, data.message_he);
+      } catch (err) {
+        setResultState(
+          resultEl,
+          "is-error",
+          "שגיאה בקבלת תשובה מהשרת. בדקו את החיבור ונסו שוב."
+        );
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    document.querySelectorAll(".check-nuts-btn").forEach((button) => {
+      button.addEventListener("click", () => checkDishForNuts(button));
+    });
+  </script>
+</body>
+</html>
